@@ -2,31 +2,45 @@
 
 ## Project Overview
 
-This project demonstrates API automation testing using Java, REST Assured, and JUnit 5.
+This project demonstrates API automation testing using **Java, REST Assured, and JUnit 5**.
 
-It covers positive and negative API test scenarios, HTTP methods, response validation, query parameters, path parameters, and response-time validation.
+It provides a reusable API automation framework covering positive and negative test scenarios for REST APIs. The framework validates HTTP methods, status codes, JSON response bodies, JSON schemas, query parameters, path parameters, and response times.
 
-The project uses the public [JSONPlaceholder API](https://jsonplaceholder.typicode.com/) for testing.
+The project uses the public [JSONPlaceholder API](https://jsonplaceholder.typicode.com/) as its test API.
 
 ## Technologies Used
 
 - Java
-- REST Assured 6.3.0
+- REST Assured
 - JUnit 5
 - Maven
 - Hamcrest Matchers
+- JSON Schema Validator
+- Git and GitHub
+- GitHub Actions
 - Eclipse IDE
 
 ## Project Structure
 
 ```text
-rest-assured-practice
+rest-assured-practise
+├── .github
+│   └── workflows
+│       └── maven.yml
 ├── src
 │   └── test
-│       └── java
-│           └── jar
-│               ├── BaseTest.java
-│               └── FirstApiTest.java
+│       ├── java
+│       │   └── jar
+│       │       ├── BaseTest.java
+│       │       └── tests
+│       │           ├── GetPostTest.java
+│       │           ├── CreatePostTest.java
+│       │           ├── UpdatePostTest.java
+│       │           ├── DeletePostTest.java
+│       │           └── AdditionalApiTest.java
+│       └── resources
+│           └── schemas
+│               └── post-schema.json
 └── pom.xml
 ```
 
@@ -34,51 +48,81 @@ rest-assured-practice
 
 | Test Scenario | Description |
 |---|---|
-| GET Request | Retrieve a post using its ID |
-| POST Request | Create a new post |
-| PUT Request | Update an existing post |
-| DELETE Request | Delete a post |
-| Query Parameter | Filter posts using userId |
-| Negative Testing | Verify 404 response for an invalid post ID |
-| Response Time | Validate that the response time is below 5 seconds |
+| GET Request | Retrieve and validate posts |
+| POST Request | Create posts using different test data |
+| PUT Request | Update existing posts |
+| DELETE Request | Validate delete operations |
+| Query Parameters | Filter posts using query parameters |
+| Path Parameters | Access resources using path parameters |
+| Negative Testing | Validate error responses for invalid requests |
+| JSON Schema Validation | Validate response structure against a JSON schema |
+| Response Time | Verify API response time |
+| Parameterized Testing | Execute tests with multiple input values |
 
 ## Framework Implementation
 
-- Created a reusable `BaseTest` class.
-- Configured the base URI using `RequestSpecBuilder`.
+- Created a reusable `BaseTest` class to maintain common request specifications.
+- Configured the base URI and JSON content type using `RequestSpecBuilder`.
 - Used REST Assured's BDD-style syntax: `given()`, `when()`, and `then()`.
-- Used JUnit 5 for test execution.
-- Used Hamcrest matchers for response validation.
-- Used path parameters and query parameters for API requests.
+- Implemented GET, POST, PUT, and DELETE API tests.
+- Used JUnit 5 parameterized tests with `@CsvSource`, `@ValueSource`, and `@MethodSource`.
+- Used Hamcrest matchers for response assertions.
+- Implemented JSON response body and JSON Schema validation.
+- Added positive and negative API test scenarios.
+- Validated response times.
+- Implemented request logging for test execution and response logging when validations fail.
+
+## Continuous Integration with GitHub Actions
+
+The project uses **GitHub Actions** to automate test execution.
+
+The workflow is configured to run Maven tests on:
+
+- Push events
+- Pull requests
+- Manual workflow execution
+
+The workflow checks out the repository, sets up Java, configures Maven dependency caching, and executes the automated test suite.
 
 ## How to Run the Project
 
 1. Clone or download this repository.
 2. Import the project into Eclipse as an existing Maven project.
 3. Allow Maven to download and resolve dependencies.
-4. Open `FirstApiTest.java`.
-5. Right-click and select **Run As → JUnit Test**.
-6. Check the JUnit tab for execution results.
+4. Run the project using Maven with the command:
+
+   ```bash
+   mvn clean test
+   ```
+
+5. Alternatively, in Eclipse, right-click the project and select **Run As → Maven build...**, then enter `clean test`.
+6. Check the test results in the Maven console or JUnit view.
 
 ## Test Execution Results
 
-**Latest execution: 7 test cases passed successfully.**
+**Latest verified execution: 25 tests passed successfully.**
 
-The test suite covers GET, POST, PUT, DELETE, query parameter validation, negative testing, and response-time validation.
+- Tests Run: 25
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build Status: SUCCESS
 
 ## Learning Outcomes
 
 Through this project, I gained practical experience in:
 
-- REST API automation using REST Assured.
-- Automating HTTP methods (GET, POST, PUT, DELETE).
-- Validating HTTP status codes.
-- Validating JSON response bodies.
+- REST API automation using Java and REST Assured.
+- Automating HTTP methods: GET, POST, PUT, and DELETE.
+- Validating HTTP status codes and JSON response bodies.
 - Working with path and query parameters.
-- Implementing negative API test scenarios.
-- Reusing request specifications.
-- Measuring API response time.
-- Executing automated tests using JUnit 5 and Maven.
+- Implementing positive and negative API test scenarios.
+- Writing parameterized tests using JUnit 5.
+- Performing JSON Schema validation.
+- Creating reusable request specifications.
+- Implementing request and response logging.
+- Running automated tests using Maven.
+- Configuring CI test execution using GitHub Actions.
 
 ## API Used
 
