@@ -96,9 +96,6 @@ public class AdditionalApiTest extends BaseTest {
     @Test
     public void validatePostSchemaTest() {
 
-    	System.out.println(
-    		    getClass().getClassLoader().getResource("schemas/post-schema.json")
-    		);
         given()
             .spec(requestSpec)
         .when()
